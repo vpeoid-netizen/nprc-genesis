@@ -5,8 +5,8 @@
   "scripts": {
     "records": "python3 scripts/prepare.py",
     "dev": "npm run records && vite",
-    "build": "npm run records && vite build",
-    "preview": "npm run records && vite preview"
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
@@ -21,5 +21,8 @@
     "@vitejs/plugin-react": "^4.7.0",
     "typescript": "^5.9.2",
     "vite": "^6.3.5"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }
