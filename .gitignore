@@ -1,0 +1,6 @@
+node_modules
+dist
+.cache
+.thumb-test
+.DS_Store
+Icon?

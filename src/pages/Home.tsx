@@ -1,0 +1,261 @@
+import { Link } from "react-router-dom"
+import { ArrowRight } from "lucide-react"
+import { DriveNotice, Film, Gallery, Reveal } from "../components"
+import {
+  HERO_FIELD,
+  HERO_LAB,
+  LOGO_LAB,
+  LOGO_NPRC,
+  LOGO_PARSU,
+  acronym,
+  sortAwards,
+  stages,
+} from "../content"
+import { levelLabel, mediaUrl, peso, pesoShort, systemCopy, thumbUrl, useDrive, voiceLabel } from "../lib"
+import { GrantCard } from "./Grants"
+
+export function Home() {
+  const { records, by, loading, error } = useDrive()
+  const total = records.grants.reduce((sum, grant) => sum + grant.amount, 0)
+  const seed = records.grants.find((grant) => grant.funders.some((funder) => /higher education/i.test(funder)))?.amount ?? 0
+  const ratio = seed ? (total / seed).toFixed(2) : "—"
+  const systems = by("innovations")
+  const film = by("film")[0]
+  const schools = by("schools").slice(0, 8)
+  const awards = sortAwards(by("awards")).slice(0, 3)
+  const voices = by("voices").slice(0, 3)
+
+  const figures = [
+    { value: pesoShort(total), label: "In grant awards" },
+    { value: `${ratio}×`, label: "The 2021 seed grant" },
+    { value: "1,939", label: "Clients served in 2025" },
+    { value: String(records.studies.length), label: "Investigations supported" },
+    { value: "18", label: "Educational institutions" },
+    { value: String(systems.length || 2), label: "In-house digital systems" },
+  ]
+
+  return (
+    <>
+      <section className="hero">
+        <svg className="node-field" viewBox="0 0 600 600" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="150" cy="210" r="70" />
+            <circle cx="300" cy="120" r="36" />
+            <circle cx="430" cy="250" r="84" />
+            <circle cx="250" cy="390" r="48" />
+            <circle cx="120" cy="430" r="28" />
+            <path d="M210 180 L270 140 M330 145 L360 200 M390 320 L290 410 M200 250 L160 400" />
+          </g>
+        </svg>
+        <div className="wrap hero-grid">
+          <div>
+            <div className="hero-logos">
+              <img src={mediaUrl(LOGO_PARSU)} alt="Partido State University" />
+              <img src={mediaUrl(LOGO_NPRC)} alt="Natural Products Research Center" />
+              <img src={mediaUrl(LOGO_LAB)} alt="Bioassay and Potential Drug Screening Research Laboratory" />
+            </div>
+            <p className="kicker">Partido State University · 2021–2026</p>
+            <h1>GENESIS</h1>
+            <p className="expansion">Generating Equitable Networks for Empowering Science through Infrastructure and Sustainability</p>
+            <p className="deck">From zero to shared natural products research infrastructure.</p>
+            <p className="summary">
+              In 2021 the university had no specialized laboratory for natural products research. GENESIS built one, made it a permanent center, and opened it to students and researchers across Bicol.
+            </p>
+            <div className="actions">
+              <Link className="button light" to="/program">Read the program <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link className="button ghost" to="/laboratory">See the laboratory</Link>
+            </div>
+          </div>
+          <div className="hero-photos">
+            <img src={thumbUrl(HERO_LAB, 1600)} alt="Students and staff during a laboratory orientation at the Natural Products Research Center" />
+            <img className="field" src={thumbUrl(HERO_FIELD, 1000)} alt="Laboratory associates collecting plants on the Partido State University campus" />
+            <p className="caption">Laboratory orientation, and plant collection with associates. College of Science, Goa.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="stats" aria-label="Program figures">
+        {figures.map((figure) => (
+          <div className="stat" key={figure.label}>
+            <strong>{figure.value}</strong>
+            <span>{figure.label}</span>
+          </div>
+        ))}
+      </section>
+
+      <section className="section">
+        <div className="wrap acronym-grid">
+          <Reveal>
+            <p className="kicker">The name</p>
+            <ol className="acronym">
+              {acronym.map(([letter, rest]) => (
+                <li key={letter + rest}><b>{letter}</b>{rest}</li>
+              ))}
+            </ol>
+          </Reveal>
+          <Reveal>
+            <h2>A laboratory the region can share.</h2>
+            <p className="intro">
+              Partido has a long practice of plant medicine and a public university. What it did not have, in 2021, was the bench, the reagents, and the trained routine required to study them. GENESIS is the program that closed that gap and kept the door open.
+            </p>
+            <p className="intro">
+              The seed was ₱4.5 million from the Commission on Higher Education. By December 2026 the award portfolio was {peso(total)}. In 2025 the laboratory served 1,939 clients and the study list holds {records.studies.length} investigations.
+            </p>
+            <Link className="text-link" to="/program">How the program was built <ArrowRight size={16} aria-hidden="true" /></Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section band">
+        <div className="wrap">
+          <p className="kicker">Five stages</p>
+          <h2>From a missing bench to a center.</h2>
+          <div className="stages" style={{ marginTop: 24 }}>
+            {stages.map((stage) => (
+              <article className="stage" key={stage.n}>
+                <em>{stage.n}</em>
+                <div>
+                  <h3>{stage.title}</h3>
+                  <p>{stage.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <p className="kicker">The laboratory</p>
+          <div className="split">
+            <div>
+              <h2>Bioassay and Potential Drug Screening Research Laboratory.</h2>
+              <p className="intro">Second floor, College of Science building. The bench dries and extracts samples, runs phytochemical screens and moisture analysis, and supports selected enzyme-inhibition assays when reagents are on hand.</p>
+              <div className="actions">
+                <Link className="button" to="/laboratory">Tour the laboratory</Link>
+              </div>
+            </div>
+            <div>
+              <DriveNotice loading={loading} error={error} />
+              {film ? (
+                <Film
+                  file={film}
+                  kicker="Program film"
+                  title="GENESIS"
+                  text="Playback starts when you press play."
+                />
+              ) : null}
+            </div>
+          </div>
+          {systems.length ? (
+            <div className="systems" style={{ marginTop: 18 }}>
+              {systems.map((file) => (
+                <Film key={file.path} file={file} kicker="In-house system" title={file.title} text={systemCopy(file.title)} />
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="section band">
+        <div className="wrap">
+          <p className="kicker">Grants</p>
+          <h2>{peso(total)} awarded across {records.grants.length} grants.</h2>
+          <p className="intro">These are awarded budgets from the grants record. They measure funding mobilized, not money already spent and not income.</p>
+          <div className="cards" style={{ marginTop: 22 }}>
+            {records.grants.slice(0, 3).map((grant) => (
+              <GrantCard key={grant.title} grant={grant} total={total} logos={by("funders")} />
+            ))}
+          </div>
+          <div className="actions">
+            <Link className="button line" to="/research/grants">All grants</Link>
+            <Link className="text-link" to="/research">Studies behind the work <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <p className="kicker">Who it serves</p>
+          <h2>Schools and universities on the shared bench.</h2>
+          <p className="intro">
+            The investigations list runs from high school projects to professional studies. These are schools and universities that have worked with the center.
+          </p>
+          <DriveNotice loading={loading} error={error} />
+          <div className="schools" style={{ marginTop: 18 }}>
+            {schools.map((school) => (
+              <article className="school" key={school.path}>
+                <img src={thumbUrl(school.path, 320)} alt={`${school.title} logo`} />
+                <p>{school.title}</p>
+              </article>
+            ))}
+          </div>
+          <div className="actions">
+            <Link className="button line" to="/community">The full network</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section band">
+        <div className="wrap">
+          <p className="kicker">Recognition</p>
+          <h2>Awards Received</h2>
+          <div style={{ marginTop: 18 }}>
+            <Gallery files={awards} aspect="1 / 1" initial={3} showCaption />
+          </div>
+          <div className="actions">
+            <Link className="button line" to="/community/awards">All awards</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <p className="kicker">In their words</p>
+          <h2>Students who used the laboratory.</h2>
+          <div className="voices" style={{ marginTop: 18 }}>
+            {voices.map((file) => {
+              const voice = voiceLabel(file, records)
+              return (
+                <Film
+                  key={file.path}
+                  file={file}
+                  kicker={levelLabel(file.level || "")}
+                  title={voice.people}
+                  text={[voice.school, voice.title].filter(Boolean).join(" — ")}
+                />
+              )
+            })}
+          </div>
+          <div className="actions">
+            <Link className="button line" to="/community/voices">All testimonials</Link>
+            <Link className="text-link" to="/community/associates">Laboratory associates <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section band">
+        <div className="wrap split">
+          <div>
+            <p className="kicker">2027–2028</p>
+            <h2>Keep the bench open, and make the model portable.</h2>
+            <p className="intro">
+              The next two years are about maintenance, reagents, quality, and skill. The 2025 reach of 1,939 clients is the baseline. The longer aim is a shared-laboratory pattern other universities can use.
+            </p>
+            <Link className="button" to="/program">Read the full account</Link>
+          </div>
+          <div className="card">
+            <p className="kicker">A sample of the work</p>
+            <ul className="people">
+              {records.studies.slice(0, 4).map((study) => (
+                <li key={study.title}>{study.title}</li>
+              ))}
+            </ul>
+            <p className="meta">{levelLabel(records.studies[0]?.level || "")} entries from the investigations list.</p>
+            <Link className="text-link" to="/research">Browse all {records.studies.length} studies</Link>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
