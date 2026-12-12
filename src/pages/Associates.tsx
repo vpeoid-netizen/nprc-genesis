@@ -12,7 +12,7 @@ export function Associates() {
     <Page
       kicker="Associates"
       title="The students learning the laboratory."
-      lede="The Laboratory Associate Program is how the center trains the people who will keep the bench working: orientation in the laboratory, plant collection, and plant preparation."
+      lede="The Laboratory Associate Program is how the center trains the people who will keep the laboratory working: orientation in the laboratory, plant collection, and plant preparation."
       nav={communityNav}
     >
       <p>

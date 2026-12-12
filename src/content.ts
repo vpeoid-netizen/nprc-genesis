@@ -35,7 +35,7 @@ export const stages = [
   {
     n: "04",
     title: "Share the capacity",
-    text: "The laboratory opened to high school students, undergraduates, graduate researchers, and professionals from other institutions. New grants and two in-house systems widened what that shared bench could hold.",
+    text: "The laboratory opened to high school students, undergraduates, graduate researchers, and professionals from other institutions. New grants and two in-house systems widened what that shared laboratory could hold.",
   },
   {
     n: "05",
@@ -64,54 +64,54 @@ export const collaborators = [
 
 export const chapters = [
   {
-    heading: "The work that could not be done here",
+    heading: "A local question, with nowhere to take it",
     paragraphs: [
-      "GENESIS began with a scientific question, not with a building plan. In 2021, Engr. Kier P. Gasga set out to investigate medicinal plants used by traditional healers in the Partido District of Camarines Sur. The university could not yet support that kind of phytochemical work. Students and faculty who needed comparable tests had to look outside the province or the region.",
-      "Sending one set of samples away would have finished a single study. It would not have left Partido State University able to ask the next question. The program treats specialized instruments, reagents, and trained people as a shared institutional capacity.",
+      "In 2021, Engr. Kier P. Gasga set out to study medicinal plants used by traditional healers in the Partido District of Camarines Sur. The plants were here. The people who knew them were here. The specialized laboratory was not.",
+      "Partido State University had no instruments or reagents for that phytochemical work. Students and faculty who needed the same tests had to look outside the province, sometimes outside the region. One shipment of samples could finish a single study. It would leave the next question in the same place: still waiting on a laboratory somewhere else.",
     ],
   },
   {
-    heading: "From a seed grant to a center",
+    heading: "Build the laboratory, then give it a home",
     paragraphs: [
-      "The Commission on Higher Education awarded ₱4,500,000 in 2021 through an Institutional Development and Innovation Grant to establish the Bioassay and Potential Drug Screening Research Laboratory. The laboratory was then set up to perform natural products analyses and bioassays.",
-      "In 2023 the laboratory was launched and the Board of Regents institutionalized the Natural Products Research Center through Resolution No. 83. The center is the permanent home of the laboratory. It sits on the second floor of the College of Science building in Goa, Camarines Sur.",
+      "The answer was not to keep sending the work away. In 2021 the Commission on Higher Education awarded ₱4,500,000 through an Institutional Development and Innovation Grant. That grant established the Bioassay and Potential Drug Screening Research Laboratory and equipped it for natural products analyses and bioassays.",
+      "A laboratory that exists only for one grant can close when the grant ends. In 2023 the laboratory was launched, and the Board of Regents created the Natural Products Research Center through Resolution No. 83. The center is the laboratory’s permanent home, on the second floor of the College of Science building in Goa, Camarines Sur.",
     ],
   },
   {
-    heading: "What the laboratory is for",
+    heading: "What a person can do in the room",
     paragraphs: [
-      "The bench supports sample drying, extraction, centrifugation, qualitative and quantitative phytochemical screening, moisture analysis, and selected enzyme-inhibition assays, subject to reagent availability.",
-      "The research agenda has grown with the grants: medicinal plants and indigenous healing knowledge, functional foods from pili and sapinit, vegan leather from banana peels, and plant-based mosquito control for flood-prone communities. The original healer study returned as published work.",
+      "The specialized laboratory dries samples, extracts them, and runs centrifugation. It can carry out qualitative and quantitative phytochemical screening, moisture analysis, and selected enzyme-inhibition assays when the reagents are on hand.",
+      "The questions grew as new grants arrived. The work now includes medicinal plants and indigenous healing knowledge, functional foods from pili and sapinit, vegan leather from banana peels, and plant-based mosquito control for communities that flood. The study that started with the healers came back as published research.",
     ],
   },
   {
-    heading: "Access, funding, and the people who keep it going",
+    heading: "Then the door opened",
     paragraphs: [
-      "Shared use is the point of the infrastructure. By the program summary of December 2026, the laboratory had supported 80 investigations across 18 educational institutions, including Philippine Science High School–Bicol Region Campus, Daraga National High School, Central Bicol State University of Agriculture, and De La Salle University. In 2025 alone it served 1,939 clients.",
-      "Seven grant awards totaled ₱24,901,712.05, equal to 5.53 times the original seed grant. That figure is research funding mobilized, not revenue and not a record of money already spent. Two systems built in-house, an appointment system and an inventory system, support scheduling and stewardship of a bench used by many people.",
-      "Engr. Kier P. Gasga is the founding director of the center and head of the laboratory. Research collaborators include Dr. Niño R. Rebuya, Joenel R. Dizon, Rogel A. Navarro Jr., Dominic R. Adan, Jean Kimberly A. Moralejo, and Kaite U. Palmes. Dominic R. Adan and Jamille R. Albeus received the undergraduate grant. Faculty advisers, laboratory personnel, and student associates carry the daily work.",
+      "The laboratory was built so more than one project could use it. By December 2026 it had supported 80 investigations from 18 educational institutions, among them Philippine Science High School–Bicol Region Campus, Daraga National High School, Central Bicol State University of Agriculture, and De La Salle University. In 2025 it served 1,939 clients.",
+      "Seven grants awarded ₱24,901,712.05. That is 5.53 times the original seed. The figure is funding awarded, not money already spent and not income. An appointment system and an inventory system, both built in the center, help many people share one laboratory without losing track of the schedule or the materials.",
+      "Engr. Kier P. Gasga is founding director of the center and head of the laboratory. The program summary names Dr. Niño R. Rebuya, Joenel R. Dizon, Rogel A. Navarro Jr., Dominic R. Adan, Jean Kimberly A. Moralejo, and Kaite U. Palmes as research collaborators. Dominic R. Adan and Jamille R. Albeus received the undergraduate grant. Faculty advisers, laboratory personnel, and student associates carry the day-to-day work.",
     ],
   },
   {
-    heading: "What changed for students, faculty, and the university",
+    heading: "What is different now",
     paragraphs: [
-      "Students can now run experimental work that used to stop at the door of a distant laboratory. The program summary counts 51 secondary-school investigations and 26 undergraduate investigations, on medicinal plants, biomaterials, crop protection, food packaging, and environmental questions. A ₱75,000 DOST-PCHRD undergraduate grant supports research on creeping cucumber. The associate program continues that training after a thesis is finished.",
-      "Faculty and postgraduate researchers have local access to the same services. The center has supported three professional or graduate investigations, six professional grant awards, and four publications.",
-      "For the university, a missing laboratory became a center created by board resolution, with a grant portfolio that grew from ₱4.5 million to ₱24.90 million and a service load of 1,939 clients in 2025.",
+      "A student can now do experimental work that used to stop at the door of a distant laboratory. The program summary counts 51 high-school investigations and 26 undergraduate investigations, on medicinal plants, biomaterials, crop protection, food packaging, and environmental questions. A ₱75,000 grant from the Department of Science and Technology–Philippine Council for Health Research and Development supports undergraduate research on creeping cucumber. After a thesis ends, the Laboratory Associate Program keeps that training going.",
+      "Faculty and postgraduate researchers use the same services. The center has supported three professional or graduate investigations, six professional grant awards, and four publications.",
+      "For the university, the change is structural. A missing specialized laboratory became a center created by the Board of Regents. The grant portfolio grew from ₱4.5 million to ₱24.90 million, and the laboratory served 1,939 clients in 2025.",
     ],
   },
   {
-    heading: "What still has to be sustained",
+    heading: "The work that does not finish itself",
     paragraphs: [
-      "The first problem was the absence of instruments, reagents, and a laboratory. As use grew, the operational work became consumables, shared scheduling, equipment care, and technical skill. The program’s answers so far are the seed grant, institutional status, a wider set of awards, shared access, the two digital systems, and the associate program.",
-      "Continuing priorities named in the program summary are preventive maintenance, quality procedures, safe supervised access, and planning for recurrent resources.",
+      "The first problem was absence: no instruments, no reagents, no specialized laboratory. Once people were in the room, a second problem appeared. Consumables run out. Equipment needs care. A shared schedule has to be fair. Someone has to know how to run the work safely.",
+      "The program’s answers so far are the seed grant, the Board of Regents resolution, later awards, shared access, the two digital systems, and the associate program. The summary still names what has to continue: preventive maintenance, quality procedures, safe supervised access, and a plan for resources that must be bought again.",
     ],
   },
   {
     heading: "2027 and 2028",
     paragraphs: [
-      "GENESIS is planned as a platform that stays open. The next two years focus on equipment maintenance, reagent availability, quality management, and technical skills. The program summary sets the 2025 service reach, 1,939 clients, as the baseline to sustain or exceed.",
-      "The center also plans to track unique and repeat users, equipment uptime, and turnaround time; strengthen the Laboratory Associate Program; and widen collaboration with schools and universities. Further aims are validated protocols, publications, prototypes, appropriate technology transfer, and a shared-laboratory model that other resource-constrained universities can use.",
+      "The next two years are about keeping the laboratory open, not about starting over. The priorities are equipment maintenance, reagent availability, quality management, and technical skill. The program summary sets the 2025 reach, 1,939 clients, as the number to sustain or exceed.",
+      "The center also plans to track unique and repeat users, equipment uptime, and turnaround time; strengthen the Laboratory Associate Program; and widen work with schools and universities. Further aims are validated protocols, publications, prototypes, appropriate technology transfer, and a shared-laboratory model that other universities with limited resources can use.",
     ],
   },
 ]

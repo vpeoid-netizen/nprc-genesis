@@ -205,7 +205,7 @@ export function grantKicker(title: string, tier: string) {
 
 export function systemCopy(title: string) {
   if (/appointment/i.test(title)) {
-    return "Schedules shared use of the laboratory so students, faculty, and visiting researchers can book the bench."
+    return "Schedules shared use of the laboratory so students, faculty, and visiting researchers can book time in the laboratory."
   }
   if (/inventory/i.test(title)) {
     return "Tracks laboratory materials so reagents and equipment can be stewarded across many projects."

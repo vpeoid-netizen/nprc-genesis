@@ -12,7 +12,7 @@ export function Laboratory() {
   return (
     <Page
       kicker="The laboratory"
-      title="A bench on the second floor, built to be shared."
+      title="A specialized laboratory on the second floor, built to be shared."
       lede="The Bioassay and Potential Drug Screening Research Laboratory is the working home of the Natural Products Research Center, in the College of Science building at Partido State University, Goa."
     >
       <div className="two">
@@ -45,7 +45,7 @@ export function Laboratory() {
       </section>
 
       <section className="section" style={{ paddingBottom: 0 }}>
-        <p className="kicker">Systems built for the bench</p>
+        <p className="kicker">Systems built for the laboratory</p>
         <h2>Appointment and inventory.</h2>
         <div className="systems" style={{ marginTop: 16 }}>
           {systems.map((file) => (

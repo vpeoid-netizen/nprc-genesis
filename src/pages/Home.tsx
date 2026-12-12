@@ -54,7 +54,7 @@ export function Home() {
               <img src={mediaUrl(LOGO_NPRC)} alt="Natural Products Research Center" />
               <img src={mediaUrl(LOGO_LAB)} alt="Bioassay and Potential Drug Screening Research Laboratory" />
             </div>
-            <p className="kicker">Partido State University · 2021–2026</p>
+            <p className="kicker">Partido State University</p>
             <h1>GENESIS</h1>
             <p className="expansion">Generating Equitable Networks for Empowering Science through Infrastructure and Sustainability</p>
             <p className="deck">From zero to shared natural products research infrastructure.</p>
@@ -96,7 +96,7 @@ export function Home() {
           <Reveal>
             <h2>A laboratory the region can share.</h2>
             <p className="intro">
-              Partido has a long practice of plant medicine and a public university. What it did not have, in 2021, was the bench, the reagents, and the trained routine required to study them. GENESIS is the program that closed that gap and kept the door open.
+              Partido has a long practice of plant medicine and a public university. What it did not have, in 2021, was the specialized laboratory, the reagents, and the trained routine required to study them. GENESIS is the program that closed that gap and kept the door open.
             </p>
             <p className="intro">
               The seed was ₱4.5 million from the Commission on Higher Education. By December 2026 the award portfolio was {peso(total)}. In 2025 the laboratory served 1,939 clients and the study list holds {records.studies.length} investigations.
@@ -109,7 +109,7 @@ export function Home() {
       <section className="section band">
         <div className="wrap">
           <p className="kicker">Five stages</p>
-          <h2>From a missing bench to a center.</h2>
+          <h2>From a missing laboratory to a center.</h2>
           <div className="stages" style={{ marginTop: 24 }}>
             {stages.map((stage) => (
               <article className="stage" key={stage.n}>
@@ -130,7 +130,7 @@ export function Home() {
           <div className="split">
             <div>
               <h2>Bioassay and Potential Drug Screening Research Laboratory.</h2>
-              <p className="intro">Second floor, College of Science building. The bench dries and extracts samples, runs phytochemical screens and moisture analysis, and supports selected enzyme-inhibition assays when reagents are on hand.</p>
+              <p className="intro">Second floor, College of Science building. The specialized laboratory dries and extracts samples, runs phytochemical screens and moisture analysis, and supports selected enzyme-inhibition assays when reagents are on hand.</p>
               <div className="actions">
                 <Link className="button" to="/laboratory">Tour the laboratory</Link>
               </div>
@@ -177,7 +177,7 @@ export function Home() {
       <section className="section">
         <div className="wrap">
           <p className="kicker">Who it serves</p>
-          <h2>Schools and universities on the shared bench.</h2>
+          <h2>Schools and universities in the shared laboratory.</h2>
           <p className="intro">
             The investigations list runs from high school projects to professional studies. These are schools and universities that have worked with the center.
           </p>
@@ -238,7 +238,7 @@ export function Home() {
         <div className="wrap split">
           <div>
             <p className="kicker">2027–2028</p>
-            <h2>Keep the bench open, and make the model portable.</h2>
+            <h2>Keep the laboratory open, and make the model portable.</h2>
             <p className="intro">
               The next two years are about maintenance, reagents, quality, and skill. The 2025 reach of 1,939 clients is the baseline. The longer aim is a shared-laboratory pattern other universities can use.
             </p>

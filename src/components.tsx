@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { NavLink, Outlet, useLocation } from "react-router-dom"
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react"
 import { ChevronLeft, ChevronRight, Menu, X } from "lucide-react"
-import { LOGO_NPRC, LOGO_PARSU, communityNav, noteFor, researchNav } from "./content"
+import { communityNav, noteFor, researchNav } from "./content"
 import { mediaUrl, thumbUrl } from "./lib"
 import type { MediaFile } from "./types"
 
@@ -18,11 +18,8 @@ const NAV = [
 function Brand() {
   return (
     <NavLink to="/" className="brand" aria-label="GENESIS home">
-      <img src={mediaUrl(LOGO_PARSU)} alt="" />
-      <img src={mediaUrl(LOGO_NPRC)} alt="" />
       <span className="brand-name">
         <strong>GENESIS</strong>
-        <span>NPRC · ParSU</span>
       </span>
     </NavLink>
   )

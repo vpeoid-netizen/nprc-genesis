@@ -14,14 +14,8 @@ export function Program() {
     <Page
       kicker="The program"
       title="From a missing laboratory to a shared center."
-      lede="GENESIS is the account of how Partido State University turned one blocked study into infrastructure, a mandate, a grant portfolio, and a training path."
+      lede="A study of medicinal plants in Partido could not be done at the university. This is how that gap became a specialized laboratory, a permanent center, and a place other schools can use."
     >
-      <div className="stats" style={{ borderRadius: 20, overflow: "hidden", marginBottom: 36 }}>
-        <div className="stat"><strong>{pesoShort(total)}</strong><span>Awarded across {records.grants.length} grants</span></div>
-        <div className="stat"><strong>{records.studies.length}</strong><span>{highSchool} high school, {college} college, {professional} professional</span></div>
-        <div className="stat"><strong>{records.publications.length}</strong><span>Journal papers in the publications list</span></div>
-      </div>
-
       <div className="prose">
         {chapters.map((chapter) => (
           <section className="chapter" key={chapter.heading}>
@@ -33,8 +27,14 @@ export function Program() {
         ))}
       </div>
 
+      <div className="stats" style={{ borderRadius: 20, overflow: "hidden", marginTop: 36 }}>
+        <div className="stat"><strong>{pesoShort(total)}</strong><span>Awarded across {records.grants.length} grants</span></div>
+        <div className="stat"><strong>{records.studies.length}</strong><span>{highSchool} high school, {college} college, {professional} professional</span></div>
+        <div className="stat"><strong>{records.publications.length}</strong><span>Journal papers in the publications list</span></div>
+      </div>
+
       <section className="section" style={{ paddingBottom: 0 }}>
-        <p className="kicker">The sequence</p>
+        <p className="kicker">The same path, in five steps</p>
         <div className="stages">
           {stages.map((stage) => (
             <article className="stage" key={stage.n}>
@@ -50,8 +50,8 @@ export function Program() {
 
       <section className="section" style={{ paddingBottom: 0 }}>
         <p className="kicker">Named collaborators</p>
-        <h2>People recorded in the program summary.</h2>
-        <p className="intro">Engr. Kier P. Gasga initiated the program. He is founding director of the Natural Products Research Center and head of the laboratory. The summary names these research collaborators.</p>
+        <h2>The people named in the program summary.</h2>
+        <p className="intro">Engr. Kier P. Gasga initiated the program. He is founding director of the center and head of the laboratory. These are the research collaborators the summary names beside him.</p>
         <ul className="team">
           {collaborators.map((person) => <li key={person}>{person}</li>)}
         </ul>

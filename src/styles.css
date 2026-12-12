@@ -116,16 +116,9 @@ p, li { text-wrap: pretty; }
 }
 .brand-name strong {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 620;
   letter-spacing: -0.03em;
-}
-.brand-name span {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
 }
 
 .nav-desktop { display: none; gap: 4px; align-items: center; }
