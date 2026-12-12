@@ -32,12 +32,12 @@ export function Laboratory() {
       </div>
 
       <section className="section" style={{ paddingBottom: 0 }}>
-        <p className="kicker">Program film</p>
+        <p className="kicker">Program video</p>
         <DriveNotice loading={loading} error={error} />
         {film ? (
           <Film
             file={film}
-            kicker="Main film"
+            kicker="Main video"
             title="GENESIS"
             text="A walk through the work of the center."
           />

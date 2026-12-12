@@ -13,13 +13,13 @@ const seedPosts: UpdatePost[] = [
   { url: "https://www.facebook.com/ParSUNPRC/posts/pfbid021jGyTayGz5pW3bWGUWyxsv9ALVGnR31zXb9VzSwEjBVyzYMFGmX1UbEd8YiXZnhcl" },
 ]
 
-function isFilm(url: string) {
+function isVideo(url: string) {
   return /\/reel\/|\/videos\//.test(url)
 }
 
 function embedSrc(url: string, width: number) {
   const href = encodeURIComponent(url)
-  if (isFilm(url)) {
+  if (isVideo(url)) {
     return `https://www.facebook.com/plugins/video.php?href=${href}&width=${width}&height=560&show_text=true&autoplay=false`
   }
   return `https://www.facebook.com/plugins/post.php?href=${href}&width=${width}&show_text=true`
@@ -167,7 +167,7 @@ export function LiveUpdates() {
                 <article className="update-card" key={post.url}>
                   {ready ? (
                     <iframe
-                      title={isFilm(post.url) ? `Film ${postIndex + 1} from the Natural Products Research Center` : `Article ${postIndex + 1} from the Natural Products Research Center`}
+                      title={isVideo(post.url) ? `Video ${postIndex + 1} from the Natural Products Research Center` : `Article ${postIndex + 1} from the Natural Products Research Center`}
                       src={embedSrc(post.url, frameWidth)}
                       loading="lazy"
                       allow="encrypted-media; picture-in-picture; web-share"

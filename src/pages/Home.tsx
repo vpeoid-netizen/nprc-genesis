@@ -143,7 +143,7 @@ export function Home() {
               {film ? (
                 <Film
                   file={film}
-                  kicker="Program film"
+                  kicker="Program video"
                   title="GENESIS"
                   text="From the first grant to the shared laboratory."
                 />

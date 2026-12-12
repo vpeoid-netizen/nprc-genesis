@@ -43,7 +43,7 @@ export function Voices() {
       })}
       {files.some((file) => !levels.includes(file.level || "")) ? (
         <section className="library-block">
-          <h2>Other films</h2>
+          <h2>Other videos</h2>
           <div className="voices">
             {files.filter((file) => !levels.includes(file.level || "")).map((file) => {
               const voice = voiceLabel(file, records)
@@ -55,7 +55,7 @@ export function Voices() {
       {remaining.length ? (
         <section>
           <h2>Other testimonials</h2>
-          <p className="intro">These students spoke about their work. Their film is not shown on this page.</p>
+          <p className="intro">These students spoke about their work. Their video is not shown on this page.</p>
           <div className="studies">
             {remaining.map((item) => (
               <article className="study" key={`${item.students}-${item.url}`}>

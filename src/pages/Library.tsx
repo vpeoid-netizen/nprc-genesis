@@ -4,7 +4,7 @@ import { formatBytes, mediaUrl, systemCopy, useDrive, voiceLabel } from "../lib"
 import type { MediaFile } from "../types"
 
 const sections: { collection: string; title: string }[] = [
-  { collection: "film", title: "Program film" },
+  { collection: "film", title: "Program video" },
   { collection: "innovations", title: "In-house systems" },
   { collection: "awards", title: "Awards Received" },
   { collection: "lab-tour", title: "Laboratory orientation" },
@@ -41,7 +41,7 @@ function filmText(file: MediaFile) {
     const voice = voiceLabel(file)
     return [voice.school, voice.title].filter(Boolean).join(" — ")
   }
-  if (file.collection === "film") return "The program film."
+  if (file.collection === "film") return "The program video."
   return undefined
 }
 
@@ -57,7 +57,7 @@ export function Library() {
         <p className="kicker">Collection</p>
         <h1>Everything gathered for GENESIS.</h1>
         <p className="lede">
-          Photographs, films, posters, school crests, studies, grants, and publications.
+          Photographs, videos, posters, school crests, studies, grants, and publications.
         </p>
       </header>
       <div className="page-body wrap">

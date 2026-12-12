@@ -317,10 +317,13 @@ export function Film({
   text?: string
 }) {
   const [playing, setPlaying] = useState(false)
+  const [stillFailed, setStillFailed] = useState(false)
   const heading = title || file.title
   const preview = file.watchUrl?.replace(/\/view(?:\?.*)?$/, "/preview")
+  const stillId = file.watchUrl?.match(/\/d\/([^/?]+)/)?.[1]
+  const still = stillId ? `https://lh3.googleusercontent.com/d/${stillId}=w1280` : ""
   const playLabel = (
-    <>
+    <span className="film-copy">
       {kicker ? <span className="eyebrow">{kicker}</span> : null}
       <strong>{heading}</strong>
       <span className="play-badge">
@@ -329,7 +332,7 @@ export function Film({
         </svg>
         Play
       </span>
-    </>
+    </span>
   )
   return (
     <figure className="film">
@@ -340,7 +343,12 @@ export function Film({
       ) : playing ? (
         <video controls autoPlay playsInline preload="metadata" src={mediaUrl(file.path)} aria-label={heading} />
       ) : (
-        <button type="button" className="film-play" onClick={() => setPlaying(true)}>
+        <button type="button" className={still && !stillFailed ? "film-play has-still" : "film-play"} onClick={() => setPlaying(true)}>
+          {still && !stillFailed ? (
+            <img src={still} alt="" onError={() => setStillFailed(true)} />
+          ) : !file.watchUrl ? (
+            <video className="film-still" muted playsInline preload="metadata" src={`${mediaUrl(file.path)}#t=0.1`} aria-hidden="true" />
+          ) : null}
           {playLabel}
         </button>
       )}
@@ -351,7 +359,7 @@ export function Film({
 
 export function DriveNotice({ loading, error }: { loading: boolean; error: string | null }) {
   if (error) return <p className="notice" role="alert">{error} Refresh the page.</p>
-  if (loading) return <p className="notice">Loading photographs and films…</p>
+  if (loading) return <p className="notice">Loading photographs and videos…</p>
   return null
 }
 
