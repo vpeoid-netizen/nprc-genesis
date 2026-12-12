@@ -99,7 +99,7 @@ export function Home() {
               Partido has a long practice of plant medicine and a public university. What it did not have, in 2021, was the specialized laboratory, the reagents, and the trained routine required to study them. GENESIS is the program that closed that gap and kept the door open.
             </p>
             <p className="intro">
-              The seed was ₱4.5 million from the Commission on Higher Education. By December 2026 the award portfolio was {peso(total)}. In 2025 the laboratory served 1,939 clients and the study list holds {records.studies.length} investigations.
+              The seed was ₱4.5 million from the Commission on Higher Education. By December 2026 the award portfolio was {peso(total)}. In 2025 the laboratory served 1,939 clients, and {records.studies.length} investigations have been supported.
             </p>
             <Link className="text-link" to="/program">How the program was built <ArrowRight size={16} aria-hidden="true" /></Link>
           </Reveal>
@@ -161,7 +161,7 @@ export function Home() {
         <div className="wrap">
           <p className="kicker">Grants</p>
           <h2>{peso(total)} awarded across {records.grants.length} grants.</h2>
-          <p className="intro">These are awarded budgets from the grants record. They measure funding mobilized, not money already spent and not income.</p>
+          <p className="intro">These are awarded budgets. They measure funding mobilized, not money already spent and not income.</p>
           <div className="cards" style={{ marginTop: 22 }}>
             {records.grants.slice(0, 3).map((grant) => (
               <GrantCard key={grant.title} grant={grant} total={total} logos={by("funders")} />
@@ -179,7 +179,7 @@ export function Home() {
           <p className="kicker">Who it serves</p>
           <h2>Schools and universities in the shared laboratory.</h2>
           <p className="intro">
-            The investigations list runs from high school projects to professional studies. These are schools and universities that have worked with the center.
+            The work runs from high school projects to professional studies. These are schools and universities that have worked with the center.
           </p>
           <DriveNotice loading={loading} error={error} />
           <div className="schools" style={{ marginTop: 18 }}>
@@ -251,7 +251,7 @@ export function Home() {
                 <li key={study.title}>{study.title}</li>
               ))}
             </ul>
-            <p className="meta">{levelLabel(records.studies[0]?.level || "")} entries from the investigations list.</p>
+            <p className="meta">{levelLabel(records.studies[0]?.level || "")} studies.</p>
             <Link className="text-link" to="/research">Browse all {records.studies.length} studies</Link>
           </div>
         </div>

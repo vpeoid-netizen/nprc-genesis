@@ -41,7 +41,7 @@ export function Grants() {
     <Page
       kicker="Grants"
       title={peso(total)}
-      lede="Seven awards in the grants record, from the 2021 laboratory grant to later work on materials, foods, medicinal plants, and mosquito control. Amounts are awarded budgets."
+      lede="Seven awards, from the 2021 laboratory grant to later work on materials, foods, medicinal plants, and mosquito control. Amounts are awarded budgets."
       nav={researchNav}
     >
       {loading ? <p className="notice">Loading funding partners…</p> : null}

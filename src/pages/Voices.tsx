@@ -12,8 +12,8 @@ export function Voices() {
   return (
     <Page
       kicker="Voices"
-      title="Testimonials stored with the program."
-      lede="Students, undergraduates, and graduate researchers speak about work they did with the laboratory. A written entry is linked when the names match."
+      title="What students say about the laboratory."
+      lede="Students, undergraduates, and graduate researchers speak about work they did with the laboratory."
       nav={communityNav}
     >
       {loading ? <p className="notice">Loading testimonials…</p> : null}
@@ -54,15 +54,15 @@ export function Voices() {
       ) : null}
       {remaining.length ? (
         <section>
-          <h2>Also written down</h2>
-          <p className="intro">These entries are in the testimonials document. A local film was not matched to the name, so the recorded link is given instead.</p>
+          <h2>Other testimonials</h2>
+          <p className="intro">These students spoke about their work. Their film is not shown on this page.</p>
           <div className="studies">
             {remaining.map((item) => (
               <article className="study" key={`${item.students}-${item.url}`}>
                 <h3>{item.students}</h3>
                 <p className="meta">{resolvedSchool(item, records.studies)}</p>
                 <p>{item.title}</p>
-                {item.url ? <p><a href={item.url} target="_blank" rel="noreferrer">Open the recorded link</a></p> : null}
+                {item.url ? <p><a href={item.url} target="_blank" rel="noreferrer">Watch their testimonial</a></p> : null}
               </article>
             ))}
           </div>

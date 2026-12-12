@@ -27,7 +27,7 @@ export function Community() {
     <Page
       kicker="Community"
       title="Schools and universities served."
-      lede="Crests of the high schools, colleges, and universities that have worked with the center. A study count appears when the name matches the investigations list. The program summary counts 18 educational institutions in all."
+      lede="Crests of the high schools, colleges, and universities that have worked with the center. Eighteen educational institutions have taken part."
       nav={communityNav}
     >
       {loading ? <p className="notice">Loading schools…</p> : null}
@@ -45,7 +45,7 @@ export function Community() {
                     <article className="school" key={file.path}>
                       <img src={thumbUrl(file.path, 360)} alt={`${file.title} logo`} />
                       <p>{file.title}</p>
-                      {count > 0 ? <p className="count">{count} {count === 1 ? "study" : "studies"} in the list</p> : <p className="count">Partner institution</p>}
+                      {count > 0 ? <p className="count">{count} {count === 1 ? "study" : "studies"}</p> : <p className="count">Partner institution</p>}
                     </article>
                   )
                 })}
@@ -56,8 +56,8 @@ export function Community() {
       ))}
       {unmatched.length ? (
         <section>
-          <h2>Also in the investigations list</h2>
-          <p className="intro">These schools appear in the study records and do not have a crest shown above.</p>
+          <h2>Other schools and universities</h2>
+          <p className="intro">These schools have worked with the center and do not have a crest shown above.</p>
           <ul className="team">
             {unmatched.map((school) => <li key={school}>{school}</li>)}
           </ul>

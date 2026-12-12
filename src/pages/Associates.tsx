@@ -16,7 +16,7 @@ export function Associates() {
       nav={communityNav}
     >
       <p>
-        Associates learn by being in the room: laboratory orientation, fieldwork to collect plants, and the practical preparation that turns a specimen into a sample. The program summary treats this as succession, not as an extra activity beside the theses.
+        Associates learn by being in the room: laboratory orientation, fieldwork to collect plants, and the practical preparation that turns a specimen into a sample. This is how the center prepares the next people to run the work, not an extra activity beside the theses.
       </p>
       {loading ? <p className="notice">Loading photographs…</p> : null}
       {error ? <p className="notice" role="alert">{error}</p> : null}

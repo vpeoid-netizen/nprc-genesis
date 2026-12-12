@@ -296,7 +296,7 @@ function Lightbox({
         <button type="button" className="icon-button" onClick={() => onIndex((index - 1 + files.length) % files.length)} aria-label="Previous photograph">
           <ChevronLeft aria-hidden="true" />
         </button>
-        <a href={mediaUrl(file.path)} target="_blank" rel="noreferrer">Open the original file</a>
+        <a href={mediaUrl(file.path)} target="_blank" rel="noreferrer">View this photograph</a>
         <button type="button" className="icon-button" onClick={() => onIndex((index + 1) % files.length)} aria-label="Next photograph">
           <ChevronRight aria-hidden="true" />
         </button>

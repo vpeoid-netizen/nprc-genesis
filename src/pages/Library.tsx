@@ -22,10 +22,10 @@ const sections: { collection: string; title: string }[] = [
 function recordTitle(file: MediaFile) {
   const name = file.name.toLowerCase()
   if (name.includes("publication")) return "Publications"
-  if (name.includes("stud")) return "List of studies conducted"
+  if (name.includes("stud")) return "Studies"
   if (name.includes("testimonial")) return "Testimonials"
   if (name.includes("grant")) return "Research grants"
-  if (name.includes("genesis") || name.includes("portfolio") || name.includes("porfolio")) return "Program summary"
+  if (name.includes("genesis") || name.includes("portfolio") || name.includes("porfolio")) return "The account of GENESIS"
   return file.title
 }
 
@@ -55,9 +55,9 @@ export function Library() {
     <article>
       <header className="page-hero wrap">
         <p className="kicker">Collection</p>
-        <h1>The full record of GENESIS.</h1>
+        <h1>Everything gathered for GENESIS.</h1>
         <p className="lede">
-          Photographs, films, posters, school crests, and the written records of the program, gathered in one place.
+          Photographs, films, posters, school crests, studies, grants, and publications.
         </p>
       </header>
       <div className="page-body wrap">

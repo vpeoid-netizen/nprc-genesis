@@ -8,8 +8,8 @@ export function Publications() {
   return (
     <Page
       kicker="Publications"
-      title="Papers from the center’s record."
-      lede="Four journal articles listed in the publications file, including the phytochemical work that began with medicinal plants used by Partido healers."
+      title="Papers from the center."
+      lede="Four journal articles, including the phytochemical work that began with medicinal plants used by Partido healers."
       nav={researchNav}
     >
       <div className="pubs">

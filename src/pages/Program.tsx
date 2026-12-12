@@ -30,7 +30,7 @@ export function Program() {
       <div className="stats" style={{ borderRadius: 20, overflow: "hidden", marginTop: 36 }}>
         <div className="stat"><strong>{pesoShort(total)}</strong><span>Awarded across {records.grants.length} grants</span></div>
         <div className="stat"><strong>{records.studies.length}</strong><span>{highSchool} high school, {college} college, {professional} professional</span></div>
-        <div className="stat"><strong>{records.publications.length}</strong><span>Journal papers in the publications list</span></div>
+        <div className="stat"><strong>{records.publications.length}</strong><span>Journal papers</span></div>
       </div>
 
       <section className="section" style={{ paddingBottom: 0 }}>
@@ -50,13 +50,13 @@ export function Program() {
 
       <section className="section" style={{ paddingBottom: 0 }}>
         <p className="kicker">Named collaborators</p>
-        <h2>The people named in the program summary.</h2>
-        <p className="intro">Engr. Kier P. Gasga initiated the program. He is founding director of the center and head of the laboratory. These are the research collaborators the summary names beside him.</p>
+        <h2>Research collaborators.</h2>
+        <p className="intro">Engr. Kier P. Gasga initiated GENESIS. He is founding director of the center and head of the laboratory. These researchers work with him.</p>
         <ul className="team">
           {collaborators.map((person) => <li key={person}>{person}</li>)}
         </ul>
         <p className="meta">Dominic R. Adan and Jamille R. Albeus are the undergraduate grant recipients. Faculty advisers, laboratory personnel, and student associates are part of the same ecosystem.</p>
-        <p className="meta">Awarded total recorded in the grants file: {peso(total)}.</p>
+        <p className="meta">The seven grants total {peso(total)}.</p>
         <div className="actions">
           <Link className="button" to="/research/grants">Grant by grant</Link>
           <Link className="button line" to="/laboratory">The laboratory</Link>

@@ -31,7 +31,7 @@ export function Research() {
     <Page
       kicker="Research"
       title={`${records.studies.length} investigations in the shared laboratory.`}
-      lede="High school projects, undergraduate theses, and professional studies recorded in the investigations list. Search by student, school, or title."
+      lede="High school projects, undergraduate theses, and professional studies. Search by student, school, or title."
       nav={researchNav}
     >
       <div className="filters">
