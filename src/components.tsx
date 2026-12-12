@@ -321,23 +321,33 @@ export function Film({
 }) {
   const [playing, setPlaying] = useState(false)
   const heading = title || file.title
+  const caption = [text, file.watchUrl ? "Opens on Google Drive." : ""].filter(Boolean).join(" ")
+  const playLabel = (
+    <>
+      {kicker ? <span className="eyebrow">{kicker}</span> : null}
+      <strong>{heading}</strong>
+      <span className="play-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M8 5v14l11-7z" />
+        </svg>
+        Play
+      </span>
+    </>
+  )
   return (
     <figure className="film">
-      {playing ? (
+      {file.watchUrl ? (
+        <a className="film-play" href={file.watchUrl} target="_blank" rel="noreferrer">
+          {playLabel}
+        </a>
+      ) : playing ? (
         <video controls autoPlay playsInline preload="metadata" src={mediaUrl(file.path)} aria-label={heading} />
       ) : (
         <button type="button" className="film-play" onClick={() => setPlaying(true)}>
-          {kicker ? <span className="eyebrow">{kicker}</span> : null}
-          <strong>{heading}</strong>
-          <span className="play-badge">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" d="M8 5v14l11-7z" />
-            </svg>
-            Play
-          </span>
+          {playLabel}
         </button>
       )}
-      {text ? <figcaption>{text}</figcaption> : null}
+      {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   )
 }

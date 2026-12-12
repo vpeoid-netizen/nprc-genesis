@@ -46,6 +46,7 @@ export type MediaFile = {
   level?: string
   place?: string
   province?: string
+  watchUrl?: string
 }
 
 export type Catalog = {

@@ -9,7 +9,9 @@ export function mediaUrl(rel: string) {
 }
 
 export function thumbUrl(rel: string, width = 1200) {
-  return `/thumb?p=${encodeURIComponent(rel)}&w=${width}`
+  if (import.meta.env.DEV) return `/thumb?p=${encodeURIComponent(rel)}&w=${width}`
+  const folder = width <= 700 ? "thumbs" : "media"
+  return `/${folder}/${rel.split("/").map(encodeURIComponent).join("/")}`
 }
 
 export function peso(amount: number) {
@@ -169,7 +171,7 @@ export function useDrive() {
 
   useEffect(() => {
     let active = true
-    fetch("/api/catalog")
+    fetch(import.meta.env.DEV ? "/api/catalog" : "/catalog.json")
       .then((response) => {
         if (!response.ok) throw new Error("The collection could not be loaded.")
         return response.json() as Promise<Catalog>

@@ -39,7 +39,7 @@ export function Laboratory() {
             file={film}
             kicker="Main film"
             title="GENESIS"
-            text="The program film starts when you press play."
+            text="A walk through the work of the center."
           />
         ) : null}
       </section>

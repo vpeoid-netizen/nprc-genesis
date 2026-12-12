@@ -142,7 +142,7 @@ export function Home() {
                   file={film}
                   kicker="Program film"
                   title="GENESIS"
-                  text="Playback starts when you press play."
+                  text="From the first grant to the shared laboratory."
                 />
               ) : null}
             </div>
