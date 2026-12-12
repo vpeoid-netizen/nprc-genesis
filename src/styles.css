@@ -307,12 +307,22 @@ p, li { text-wrap: pretty; }
   color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
+.home-figures .stat {
+  container-type: inline-size;
+  padding: 32px 12px 28px;
+}
+.home-figures .stat strong {
+  font-weight: 700;
+  font-size: clamp(1.85rem, 16cqi, 5rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
 .stat .plus {
   display: inline-block;
   margin-left: 1px;
   animation: still-counting 1.8s ease-in-out infinite;
 }
-.stat span { display: block; margin-top: 6px; color: #d5e4f5; font-size: 0.92rem; }
+.stat > span { display: block; margin-top: 8px; color: #d5e4f5; font-size: 1rem; line-height: 1.35; }
 
 .section { padding: 72px 0; }
 .section h2, .page-hero h1 {

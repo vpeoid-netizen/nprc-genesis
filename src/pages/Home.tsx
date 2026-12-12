@@ -272,7 +272,7 @@ function CountingFigures({ figures }: { figures: CountFigure[] }) {
   const inView = useInView(ref, { once: true, amount: 0.5 })
 
   return (
-    <section className="stats" ref={ref} aria-label="Program figures">
+    <section className="stats home-figures" ref={ref} aria-label="Program figures">
       {figures.map((figure) => (
         <CountingStat key={figure.label} figure={figure} active={inView} reduce={Boolean(reduce)} />
       ))}
