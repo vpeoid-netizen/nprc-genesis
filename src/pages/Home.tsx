@@ -1,5 +1,7 @@
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { ArrowRight } from "lucide-react"
+import { useInView, useReducedMotion } from "motion/react"
 import { DriveNotice, Film, Gallery, Reveal } from "../components"
 import { LiveUpdates } from "../LiveUpdates"
 import {
@@ -12,27 +14,24 @@ import {
   sortAwards,
   stages,
 } from "../content"
-import { levelLabel, mediaUrl, peso, pesoShort, systemCopy, thumbUrl, useDrive, voiceLabel } from "../lib"
+import { levelLabel, mediaUrl, peso, systemCopy, thumbUrl, useDrive, voiceLabel } from "../lib"
 import { GrantCard } from "./Grants"
 
 export function Home() {
   const { records, by, loading, error } = useDrive()
   const total = records.grants.reduce((sum, grant) => sum + grant.amount, 0)
-  const seed = records.grants.find((grant) => grant.funders.some((funder) => /higher education/i.test(funder)))?.amount ?? 0
-  const ratio = seed ? (total / seed).toFixed(2) : "—"
   const systems = by("innovations")
   const film = by("film")[0]
   const schools = by("schools").slice(0, 8)
   const awards = sortAwards(by("awards")).slice(0, 3)
   const voices = by("voices").slice(0, 3)
 
-  const figures = [
-    { value: pesoShort(total), label: "In grant awards" },
-    { value: `${ratio}×`, label: "The 2021 seed grant" },
-    { value: "1,939", label: "Clients served in 2025" },
-    { value: String(records.studies.length), label: "Investigations supported" },
-    { value: "18", label: "Educational institutions" },
-    { value: String(systems.length || 2), label: "In-house digital systems" },
+  const figures: CountFigure[] = [
+    { end: total / 1_000_000, kind: "money", label: "In grant awards" },
+    { end: 1939, kind: "int", label: "Clients served in 2025" },
+    { end: records.studies.length, kind: "int", label: "Investigations supported" },
+    { end: 18, kind: "int", label: "Educational institutions" },
+    { end: systems.length || 2, kind: "int", label: "In-house digital systems" },
   ]
 
   return (
@@ -75,14 +74,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="stats" aria-label="Program figures">
-        {figures.map((figure) => (
-          <div className="stat" key={figure.label}>
-            <strong>{figure.value}</strong>
-            <span>{figure.label}</span>
-          </div>
-        ))}
-      </section>
+      <CountingFigures figures={figures} />
 
       <LiveUpdates />
 
@@ -260,5 +252,79 @@ export function Home() {
         </div>
       </section>
     </>
+  )
+}
+
+type CountFigure = {
+  end: number
+  kind: "money" | "int"
+  label: string
+}
+
+function formatCount(value: number, kind: CountFigure["kind"]) {
+  if (kind === "money") return `₱${value.toFixed(1)} million`
+  return Math.round(value).toLocaleString("en-US")
+}
+
+function CountingFigures({ figures }: { figures: CountFigure[] }) {
+  const reduce = useReducedMotion()
+  const ref = useRef<HTMLElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.5 })
+
+  return (
+    <section className="stats" ref={ref} aria-label="Program figures">
+      {figures.map((figure) => (
+        <CountingStat key={figure.label} figure={figure} active={inView} reduce={Boolean(reduce)} />
+      ))}
+    </section>
+  )
+}
+
+function CountingStat({
+  figure,
+  active,
+  reduce,
+}: {
+  figure: CountFigure
+  active: boolean
+  reduce: boolean
+}) {
+  const [value, setValue] = useState(reduce ? figure.end : 0)
+  const finished = useRef(reduce)
+
+  useEffect(() => {
+    if (!active || finished.current) return
+    if (reduce) {
+      setValue(figure.end)
+      finished.current = true
+      return
+    }
+    let frame = 0
+    const start = performance.now()
+    const duration = 1700
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration)
+      const eased = 1 - (1 - progress) ** 3
+      setValue(figure.end * eased)
+      if (progress < 1) frame = requestAnimationFrame(tick)
+      else finished.current = true
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [active, figure.end, reduce])
+
+  const shown = formatCount(value, figure.kind)
+  const finalText = `${formatCount(figure.end, figure.kind)}+`
+
+  return (
+    <div className="stat">
+      <strong aria-label={finalText}>
+        <span aria-hidden="true">
+          {shown}
+          <span className="plus">+</span>
+        </span>
+      </strong>
+      <span>{figure.label}</span>
+    </div>
   )
 }
