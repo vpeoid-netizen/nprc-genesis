@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { ArrowRight } from "lucide-react"
 import { DriveNotice, Film, Gallery, Reveal } from "../components"
+import { LiveUpdates } from "../LiveUpdates"
 import {
   HERO_FIELD,
   HERO_LAB,
@@ -82,6 +83,8 @@ export function Home() {
           </div>
         ))}
       </section>
+
+      <LiveUpdates />
 
       <section className="section">
         <div className="wrap acronym-grid">
