@@ -11,6 +11,12 @@ const seedPosts: UpdatePost[] = [
   { url: "https://www.facebook.com/reel/1446581264224475/" },
   { url: "https://www.facebook.com/ParSUNPRC/posts/pfbid0fM5QbhxwP7gwhQtyfMnsDKo4PjpYSdw3xDDugktgyTVAmehRQWRFpqDrFBaSyMySl" },
   { url: "https://www.facebook.com/ParSUNPRC/posts/pfbid021jGyTayGz5pW3bWGUWyxsv9ALVGnR31zXb9VzSwEjBVyzYMFGmX1UbEd8YiXZnhcl" },
+  { url: "https://www.facebook.com/ParSUNPRC/posts/pfbid02j9TiCEUsZT3NN2SKTA5fBdpCVerqkQqCyx5cSw92yrUfHb1vfCPoR1ESCX6LHuyVl" },
+  { url: "https://www.facebook.com/ParSUNPRC/posts/pfbid02yRvsauYJ1n8jaiB25EMtwvf1icNABWKDYyW75u9wUEgJ5RzQE38LLnNK36ASSjv8l" },
+  { url: "https://www.facebook.com/ParSUNPRC/posts/pfbid0f7kdtytS87pwYWFbZr1aLMaPY75P3aaE59bDGiJNNRSaAxLpi3pTTZPVBSHdbMsTl" },
+  { url: "https://www.facebook.com/ParSUNPRC/posts/pfbid02n1a2sj5BTA614iSFmsDb2oFcSDPcnP6oJ3Q2SEbDZuqNoxznNxv8QNCWszG5syg5l" },
+  { url: "https://www.facebook.com/ParSUNPRC/posts/pfbid0s5nPcwEBuph3CcPtSQeyEQuns8JqhBAN2mkh65KZPGLgoLNGsVzePHLDaVLMMudDl" },
+  { url: "https://www.facebook.com/ParSUNPRC/posts/pfbid05wucQnUbxs7RoQ1A4YgB236dkQJwa3N8zzeHQoz4N5FcDZyhLk2Qat5yoN1aX79gl" },
 ]
 
 function isVideo(url: string) {
@@ -64,7 +70,7 @@ export function LiveUpdates() {
       .then((response) => (response.ok ? response.json() : null))
       .then((data: { source?: string; posts?: UpdatePost[] } | null) => {
         if (cancel || !data?.posts?.length) return
-        const next = data.posts.filter((post) => typeof post.url === "string" && post.url.startsWith("https://"))
+        const next = data.posts.filter((post) => typeof post.url === "string" && post.url.startsWith("https://")).slice(0, 10)
         if (!next.length) return
         const same = next.length === seedPosts.length && next.every((post, i) => post.url === seedPosts[i]?.url)
         if (same) return
@@ -83,11 +89,10 @@ export function LiveUpdates() {
     const timer = window.setInterval(() => {
       const el = scrollerRef.current
       if (!el) return
-      if (el.matches(":hover") || el.contains(document.activeElement)) return
       const step = cardStep(el)
       const last = el.scrollWidth - el.clientWidth - 4
       el.scrollLeft = el.scrollLeft + step >= last ? 0 : el.scrollLeft + step
-    }, 9000)
+    }, 10000)
     return () => window.clearInterval(timer)
   }, [reduce, ready, posts.length])
 
