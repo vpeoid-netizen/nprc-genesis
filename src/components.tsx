@@ -321,7 +321,7 @@ export function Film({
 }) {
   const [playing, setPlaying] = useState(false)
   const heading = title || file.title
-  const caption = [text, file.watchUrl ? "Opens on Google Drive." : ""].filter(Boolean).join(" ")
+  const preview = file.watchUrl?.replace(/\/view(?:\?.*)?$/, "/preview")
   const playLabel = (
     <>
       {kicker ? <span className="eyebrow">{kicker}</span> : null}
@@ -336,10 +336,10 @@ export function Film({
   )
   return (
     <figure className="film">
-      {file.watchUrl ? (
-        <a className="film-play" href={file.watchUrl} target="_blank" rel="noreferrer">
-          {playLabel}
-        </a>
+      {playing && preview ? (
+        <div className="film-frame">
+          <iframe src={preview} title={heading} allow="autoplay; fullscreen" allowFullScreen />
+        </div>
       ) : playing ? (
         <video controls autoPlay playsInline preload="metadata" src={mediaUrl(file.path)} aria-label={heading} />
       ) : (
@@ -347,7 +347,7 @@ export function Film({
           {playLabel}
         </button>
       )}
-      {caption ? <figcaption>{caption}</figcaption> : null}
+      {text ? <figcaption>{text}</figcaption> : null}
     </figure>
   )
 }
