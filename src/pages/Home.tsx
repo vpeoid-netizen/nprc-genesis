@@ -5,13 +5,10 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/rea
 import { DriveNotice, Film, Gallery, Reveal } from "../components"
 import { LiveUpdates } from "../LiveUpdates"
 import {
-  HERO_FIELD,
-  HERO_LAB,
   LOGO_LAB,
   LOGO_NPRC,
   LOGO_PARSU,
   acronym,
-  noteFor,
   sortAwards,
   stages,
 } from "../content"
@@ -19,29 +16,12 @@ import { levelLabel, mediaUrl, peso, systemCopy, thumbUrl, useDrive, voiceLabel,
 import type { MediaFile } from "../types"
 import { GrantCard } from "./Grants"
 
-const heroSlides = [
-  {
-    src: thumbUrl(HERO_LAB, 1600),
-    alt: "Students and staff during a laboratory orientation at the Natural Products Research Center",
-    caption: "Laboratory orientation. College of Science, Goa.",
-  },
-  {
-    src: thumbUrl(HERO_FIELD, 1600),
-    alt: "Laboratory associates collecting plants on the Partido State University campus",
-    caption: "Plant collection with associates. College of Science, Goa.",
-  },
-]
-
-function HeroSlideshow({ awards }: { awards: MediaFile[] }) {
+function HeroSlideshow({ photos }: { photos: MediaFile[] }) {
   const reduce = useReducedMotion()
-  const slides = useMemo(() => {
-    const posters = awards.map((file) => ({
-      src: thumbUrl(file.path, 1600),
-      alt: `Recognition poster: ${noteFor(file).people}`,
-      caption: noteFor(file).people,
-    }))
-    return [...heroSlides, ...posters]
-  }, [awards])
+  const slides = useMemo(
+    () => photos.filter((file) => file.kind === "image").map((file) => thumbUrl(file.path, 1600)),
+    [photos],
+  )
   const [index, setIndex] = useState(0)
   const count = slides.length
   const slide = slides[index] ?? slides[0]
@@ -55,34 +35,29 @@ function HeroSlideshow({ awards }: { awards: MediaFile[] }) {
   }, [reduce, count])
 
   useEffect(() => {
-    if (count < 2) return
-    const next = slides[(index + 1) % count]
+    if (count < 2 || !slide) return
     const image = new Image()
-    image.src = next.src
-  }, [count, index, slides])
-
-  if (!slide) return null
+    image.src = slides[(index + 1) % count]
+  }, [count, index, slide, slides])
 
   return (
-    <figure className="hero-photos">
+    <div className="hero-photos">
       <div className="hero-slideshow" aria-roledescription="slideshow" aria-label="Photographs from the center">
-        <AnimatePresence initial={false}>
-          <motion.img
-            key={slide.src}
-            src={slide.src}
-            alt={slide.alt}
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 1 }}
-            transition={{ duration: reduce ? 0 : 1.05, ease: [0.4, 0, 0.2, 1] }}
-          />
-        </AnimatePresence>
+        {slide ? (
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={slide}
+              src={slide}
+              alt=""
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 1 }}
+              transition={{ duration: reduce ? 0 : 1.05, ease: [0.4, 0, 0.2, 1] }}
+            />
+          </AnimatePresence>
+        ) : null}
       </div>
-      <figcaption className="caption">
-        <span className="sr-only">{index + 1} of {count}. </span>
-        {slide.caption}
-      </figcaption>
-    </figure>
+    </div>
   )
 }
 
@@ -139,7 +114,7 @@ export function Home() {
               <Link className="button ghost" to="/laboratory">See the laboratory</Link>
             </div>
           </div>
-          <HeroSlideshow awards={awards} />
+          <HeroSlideshow photos={[...by("preparation"), ...by("lab-tour"), ...by("plants")]} />
         </div>
       </section>
 
