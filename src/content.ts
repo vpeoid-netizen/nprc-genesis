@@ -87,7 +87,7 @@ export const chapters = [
   {
     heading: "Then the door opened",
     paragraphs: [
-      "The laboratory was built so more than one project could use it. By December 2026 it had supported 80 investigations from 18 educational institutions, among them Philippine Science High School–Bicol Region Campus, Daraga National High School, Central Bicol State University of Agriculture, and De La Salle University. In 2025 it served 1,939 clients.",
+      "The laboratory was built so more than one project could use it. By December 2026 it had supported 80 investigations from 18 educational institutions, among them Philippine Science High School–Bicol Region Campus, Daraga National High School, Central Bicol State University of Agriculture, and De La Salle University. Since 2025 it has served 1,939 clients.",
       "Seven grants awarded ₱24,901,712.05. That is 5.53 times the original seed. The figure is funding awarded, not money already spent and not income. An appointment system and an inventory system, both built in the center, help many people share one laboratory without losing track of the schedule or the materials.",
       "Engr. Kier P. Gasga is founding director of the center and head of the laboratory. Research collaborators are Dr. Niño R. Rebuya, Joenel R. Dizon, Rogel A. Navarro Jr., Dominic R. Adan, Jean Kimberly A. Moralejo, and Kaite U. Palmes. Dominic R. Adan and Jamille R. Albeus received the undergraduate grant. Faculty advisers, laboratory personnel, and student associates carry the day-to-day work.",
     ],
@@ -97,7 +97,7 @@ export const chapters = [
     paragraphs: [
       "A student can now do experimental work that used to stop at the door of a distant laboratory. There are 51 high-school investigations and 26 undergraduate investigations, on medicinal plants, biomaterials, crop protection, food packaging, and environmental questions. A ₱75,000 grant from the Department of Science and Technology–Philippine Council for Health Research and Development supports undergraduate research on creeping cucumber. After a thesis ends, the Laboratory Associate Program keeps that training going.",
       "Faculty and postgraduate researchers use the same services. The center has supported three professional or graduate investigations, six professional grant awards, and four publications.",
-      "For the university, the change is structural. A missing specialized laboratory became a center created by the Board of Regents. The grant portfolio grew from ₱4.5 million to ₱24.90 million, and the laboratory served 1,939 clients in 2025.",
+      "For the university, the change is structural. A missing specialized laboratory became a center created by the Board of Regents. The grant portfolio grew from ₱4.5 million to ₱24.90 million, and since 2025 the laboratory has served 1,939 clients.",
     ],
   },
   {
@@ -110,7 +110,7 @@ export const chapters = [
   {
     heading: "2027 and 2028",
     paragraphs: [
-      "The next two years are about keeping the laboratory open, not about starting over. The priorities are equipment maintenance, reagent availability, quality management, and technical skill. The 2025 reach, 1,939 clients, is the number to sustain or exceed.",
+      "The next two years are about keeping the laboratory open, not about starting over. The priorities are equipment maintenance, reagent availability, quality management, and technical skill. The reach since 2025, 1,939 clients, is the number to sustain or exceed.",
       "The center also plans to track unique and repeat users, equipment uptime, and turnaround time; strengthen the Laboratory Associate Program; and widen work with schools and universities. Further aims are validated protocols, publications, prototypes, appropriate technology transfer, and a shared-laboratory model that other universities with limited resources can use.",
     ],
   },

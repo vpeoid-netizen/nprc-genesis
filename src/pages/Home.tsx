@@ -32,7 +32,7 @@ export function Home() {
 
   const figures: CountFigure[] = [
     { end: total / 1_000_000, kind: "money", label: "In grant awards" },
-    { end: 1939, kind: "int", label: "Clients served in 2025" },
+    { end: 1939, kind: "int", label: "Clients served since 2025" },
     { end: records.studies.length, kind: "int", label: "Investigations supported" },
     { end: 18, kind: "int", label: "Educational institutions" },
     { end: systems.length || 2, kind: "int", label: "In-house digital systems" },
@@ -98,7 +98,7 @@ export function Home() {
               Partido has a long practice of plant medicine and a public university. What it did not have, in 2021, was the specialized laboratory, the reagents, and the trained routine required to study them. GENESIS is the program that closed that gap and kept the door open.
             </p>
             <p className="intro">
-              The seed was ₱4.5 million from the Commission on Higher Education. By December 2026 the award portfolio was {peso(total)}. In 2025 the laboratory served 1,939 clients, and {records.studies.length} investigations have been supported.
+              The seed was ₱4.5 million from the Commission on Higher Education. By December 2026 the award portfolio was {peso(total)}. Since 2025 the laboratory has served 1,939 clients, and {records.studies.length} investigations have been supported.
             </p>
             <Link className="text-link" to="/program">How the program was built <ArrowRight size={16} aria-hidden="true" /></Link>
           </Reveal>
@@ -244,7 +244,7 @@ export function Home() {
             <p className="kicker">2027–2028</p>
             <h2>Keep the laboratory open, and make the model portable.</h2>
             <p className="intro">
-              The next two years are about maintenance, reagents, quality, and skill. The 2025 reach of 1,939 clients is the baseline. The longer aim is a shared-laboratory pattern other universities can use.
+              The next two years are about maintenance, reagents, quality, and skill. The reach since 2025, 1,939 clients, is the baseline. The longer aim is a shared-laboratory pattern other universities can use.
             </p>
             <Link className="button" to="/program">Read the full account</Link>
           </div>
