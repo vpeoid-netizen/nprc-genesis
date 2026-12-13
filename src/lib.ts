@@ -46,6 +46,13 @@ export function levelLabel(level: string) {
   return level
 }
 
+export function voiceLevelLabel(level: string) {
+  if (/master/i.test(level)) return "Professional"
+  if (/under/i.test(level)) return "College/University Students"
+  if (/high/i.test(level)) return "High School Students"
+  return levelLabel(level)
+}
+
 const STOP = new Set([
   "national",
   "high",

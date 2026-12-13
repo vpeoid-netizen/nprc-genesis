@@ -1,6 +1,6 @@
 import { Film, Page } from "../components"
 import { communityNav } from "../content"
-import { levelLabel, matchRecord, resolvedSchool, useDrive, voiceLabel } from "../lib"
+import { matchRecord, resolvedSchool, useDrive, voiceLabel, voiceLevelLabel } from "../lib"
 
 export function Voices() {
   const { by, records, loading, error } = useDrive()
@@ -13,7 +13,7 @@ export function Voices() {
     <Page
       kicker="Voices"
       title="What students say about the laboratory."
-      lede="Students, undergraduates, and graduate researchers speak about work they did with the laboratory."
+      lede="High school students, college and university students, and professionals speak about work they did with the laboratory."
       nav={communityNav}
     >
       {loading ? <p className="notice">Loading testimonials…</p> : null}
@@ -23,7 +23,7 @@ export function Voices() {
         if (!group.length) return null
         return (
           <section key={level} className="library-block">
-            <h2>{levelLabel(level)}</h2>
+            <h2>{voiceLevelLabel(level)}</h2>
             <div className="voices">
               {group.map((file) => {
                 const voice = voiceLabel(file, records)
@@ -31,7 +31,7 @@ export function Voices() {
                   <Film
                     key={file.path}
                     file={file}
-                    kicker={levelLabel(file.level || "Testimonial")}
+                    kicker={voiceLevelLabel(file.level || "Testimonial")}
                     title={voice.people}
                     text={[voice.school, voice.title].filter(Boolean).join(" — ")}
                   />

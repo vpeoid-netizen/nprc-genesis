@@ -14,7 +14,7 @@ import {
   sortAwards,
   stages,
 } from "../content"
-import { levelLabel, mediaUrl, peso, systemCopy, thumbUrl, useDrive, voiceLabel } from "../lib"
+import { levelLabel, mediaUrl, peso, systemCopy, thumbUrl, useDrive, voiceLabel, voiceLevelLabel } from "../lib"
 import { GrantCard } from "./Grants"
 
 export function Home() {
@@ -24,7 +24,11 @@ export function Home() {
   const film = by("film")[0]
   const schools = by("schools").slice(0, 8)
   const awards = sortAwards(by("awards")).slice(0, 3)
-  const voices = by("voices").slice(0, 3)
+  const voiceLevels = ["High School", "Undergaduate", "Master's"]
+  const voiceGroups = voiceLevels.map((level) => ({
+    level,
+    files: by("voices").filter((file) => file.level === level).slice(0, 2),
+  }))
 
   const figures: CountFigure[] = [
     { end: total / 1_000_000, kind: "money", label: "In grant awards" },
@@ -208,20 +212,25 @@ export function Home() {
         <div className="wrap">
           <p className="kicker">In their words</p>
           <h2>Students who used the laboratory.</h2>
-          <div className="voices" style={{ marginTop: 18 }}>
-            {voices.map((file) => {
-              const voice = voiceLabel(file, records)
-              return (
-                <Film
-                  key={file.path}
-                  file={file}
-                  kicker={levelLabel(file.level || "")}
-                  title={voice.people}
-                  text={[voice.school, voice.title].filter(Boolean).join(" — ")}
-                />
-              )
-            })}
-          </div>
+          {voiceGroups.map((group) => (
+            <div className="voice-group" key={group.level}>
+              <h3>{voiceLevelLabel(group.level)}</h3>
+              <div className="voices">
+                {group.files.map((file) => {
+                  const voice = voiceLabel(file, records)
+                  return (
+                    <Film
+                      key={file.path}
+                      file={file}
+                      kicker={voiceLevelLabel(file.level || "")}
+                      title={voice.people}
+                      text={[voice.school, voice.title].filter(Boolean).join(" — ")}
+                    />
+                  )
+                })}
+              </div>
+            </div>
+          ))}
           <div className="actions">
             <Link className="button line" to="/community/voices">All testimonials</Link>
             <Link className="text-link" to="/community/associates">Laboratory associates <ArrowRight size={16} aria-hidden="true" /></Link>
