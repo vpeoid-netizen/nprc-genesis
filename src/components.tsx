@@ -133,7 +133,7 @@ export function Page({
 }: {
   kicker: string
   title: string
-  lede?: string
+  lede?: ReactNode
   nav?: { to: string; label: string; end?: boolean }[]
   children: ReactNode
 }) {
