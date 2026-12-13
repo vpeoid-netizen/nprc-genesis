@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { ArrowRight } from "lucide-react"
-import { useInView, useReducedMotion } from "motion/react"
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react"
 import { DriveNotice, Film, Gallery, Reveal } from "../components"
 import { LiveUpdates } from "../LiveUpdates"
 import {
@@ -11,11 +11,80 @@ import {
   LOGO_NPRC,
   LOGO_PARSU,
   acronym,
+  noteFor,
   sortAwards,
   stages,
 } from "../content"
 import { levelLabel, mediaUrl, peso, systemCopy, thumbUrl, useDrive, voiceLabel, voiceLevelLabel } from "../lib"
+import type { MediaFile } from "../types"
 import { GrantCard } from "./Grants"
+
+const heroSlides = [
+  {
+    src: thumbUrl(HERO_LAB, 1600),
+    alt: "Students and staff during a laboratory orientation at the Natural Products Research Center",
+    caption: "Laboratory orientation. College of Science, Goa.",
+  },
+  {
+    src: thumbUrl(HERO_FIELD, 1600),
+    alt: "Laboratory associates collecting plants on the Partido State University campus",
+    caption: "Plant collection with associates. College of Science, Goa.",
+  },
+]
+
+function HeroSlideshow({ awards }: { awards: MediaFile[] }) {
+  const reduce = useReducedMotion()
+  const slides = useMemo(() => {
+    const posters = awards.map((file) => ({
+      src: thumbUrl(file.path, 1600),
+      alt: `Recognition poster: ${noteFor(file).people}`,
+      caption: noteFor(file).people,
+    }))
+    return [...heroSlides, ...posters]
+  }, [awards])
+  const [index, setIndex] = useState(0)
+  const count = slides.length
+  const slide = slides[index] ?? slides[0]
+
+  useEffect(() => {
+    if (reduce || count < 2) return
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % count)
+    }, 7000)
+    return () => window.clearInterval(timer)
+  }, [reduce, count])
+
+  useEffect(() => {
+    if (count < 2) return
+    const next = slides[(index + 1) % count]
+    const image = new Image()
+    image.src = next.src
+  }, [count, index, slides])
+
+  if (!slide) return null
+
+  return (
+    <figure className="hero-photos">
+      <div className="hero-slideshow" aria-roledescription="slideshow" aria-label="Photographs from the center">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 1 }}
+            transition={{ duration: reduce ? 0 : 1.05, ease: [0.4, 0, 0.2, 1] }}
+          />
+        </AnimatePresence>
+      </div>
+      <figcaption className="caption">
+        <span className="sr-only">{index + 1} of {count}. </span>
+        {slide.caption}
+      </figcaption>
+    </figure>
+  )
+}
 
 export function Home() {
   const { records, by, loading, error } = useDrive()
@@ -70,11 +139,7 @@ export function Home() {
               <Link className="button ghost" to="/laboratory">See the laboratory</Link>
             </div>
           </div>
-          <div className="hero-photos">
-            <img src={thumbUrl(HERO_LAB, 1600)} alt="Students and staff during a laboratory orientation at the Natural Products Research Center" />
-            <img className="field" src={thumbUrl(HERO_FIELD, 1000)} alt="Laboratory associates collecting plants on the Partido State University campus" />
-            <p className="caption">Laboratory orientation, and plant collection with associates. College of Science, Goa.</p>
-          </div>
+          <HeroSlideshow awards={awards} />
         </div>
       </section>
 
