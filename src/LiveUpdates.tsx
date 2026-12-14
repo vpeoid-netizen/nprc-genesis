@@ -26,7 +26,7 @@ function isVideo(url: string) {
 function embedSrc(url: string, width: number) {
   const href = encodeURIComponent(url)
   if (isVideo(url)) {
-    return `https://www.facebook.com/plugins/video.php?href=${href}&width=${width}&height=560&show_text=true&autoplay=false`
+    return `https://www.facebook.com/plugins/video.php?href=${href}&width=${width}&height=360&show_text=true&autoplay=false`
   }
   return `https://www.facebook.com/plugins/post.php?href=${href}&width=${width}&show_text=true`
 }
@@ -39,15 +39,7 @@ export function LiveUpdates() {
   const [ready, setReady] = useState(false)
   const [posts, setPosts] = useState<UpdatePost[]>(seedPosts)
   const [index, setIndex] = useState(0)
-  const [frameWidth, setFrameWidth] = useState(350)
-
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 720px)")
-    const apply = () => setFrameWidth(query.matches ? 400 : 350)
-    apply()
-    query.addEventListener("change", apply)
-    return () => query.removeEventListener("change", apply)
-  }, [])
+  const frameWidth = 350
 
   useEffect(() => {
     const node = sectionRef.current

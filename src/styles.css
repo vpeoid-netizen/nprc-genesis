@@ -726,13 +726,15 @@ body { overflow-x: clip; }
 .doc-link:hover { border-color: var(--leaf); }
 .doc-link span { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
 
+.updates.section { padding: 36px 0 20px; }
+.updates h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
 .updates-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: end;
-  gap: 16px 28px;
-  margin-bottom: 22px;
+  gap: 12px 24px;
+  margin-bottom: 14px;
 }
 .updates-head .intro { margin: 8px 0 0; max-width: 62ch; }
 .update-card {
@@ -785,10 +787,10 @@ body { overflow-x: clip; }
   scrollbar-width: thin;
 }
 .update-card {
-  flex: 0 0 min(440px, 100%);
+  flex: 0 0 min(360px, 100%);
   min-width: min(350px, 100%);
   scroll-snap-align: start;
-  height: 640px;
+  height: 420px;
   display: flex;
   flex-direction: column;
 }
@@ -841,7 +843,7 @@ body { overflow-x: clip; }
   .filters { grid-template-columns: 1.4fr 0.8fr; align-items: center; }
   .chips { grid-column: 1 / -1; }
   .hero-slideshow { height: 320px; }
-  .update-card { flex-basis: 420px; }
+  .update-card { flex-basis: 360px; }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
 }
 

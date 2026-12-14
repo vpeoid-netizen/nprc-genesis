@@ -120,8 +120,6 @@ export function Home() {
 
       <CountingFigures figures={figures} />
 
-      <LiveUpdates />
-
       <section className="section">
         <div className="wrap acronym-grid">
           <Reveal>
@@ -300,6 +298,8 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      <LiveUpdates />
     </>
   )
 }
